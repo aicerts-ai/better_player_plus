@@ -837,13 +837,6 @@ class _BetterPlayerMaterialControlsState
         onDragEnd: _startHideTimer,
         onTapDown: () async {
           cancelAndRestartTimer();
-          if (Platform.isIOS) {
-            final speed =
-                betterPlayerController!.videoPlayerController!.value.speed;
-            await betterPlayerController!.setSpeed(1);
-            await Future.delayed(Durations.short4, () async {});
-            await betterPlayerController!.setSpeed(speed);
-          }
         },
         colors: BetterPlayerProgressColors(
           playedColor: _controlsConfiguration.progressBarPlayedColor,

@@ -35,7 +35,6 @@ abstract class BetterPlayerControlsState<T extends StatefulWidget>
     if (latestValue != null) {
       cancelAndRestartTimer();
       final beginning = Duration.zero.inMilliseconds;
-      final speed = latestValue!.speed;
       final skip =
           (latestValue!.position -
                   Duration(
@@ -46,18 +45,12 @@ abstract class BetterPlayerControlsState<T extends StatefulWidget>
       await betterPlayerController!.seekTo(
         Duration(milliseconds: max(skip, beginning)),
       );
-      if (Platform.isIOS) {
-        await betterPlayerController!.setSpeed(1);
-        await Future.delayed(Durations.short3, () async {});
-        await betterPlayerController!.setSpeed(speed);
-      }
     }
   }
 
   Future<void> skipForward() async {
     if (latestValue != null) {
       cancelAndRestartTimer();
-      final speed = latestValue!.speed;
       final end = latestValue!.duration!.inMilliseconds;
       final skip =
           (latestValue!.position +
@@ -69,11 +62,6 @@ abstract class BetterPlayerControlsState<T extends StatefulWidget>
       await betterPlayerController!.seekTo(
         Duration(milliseconds: min(skip, end)),
       );
-      if (Platform.isIOS) {
-        await betterPlayerController!.setSpeed(1);
-        await Future.delayed(Durations.short3, () async {});
-        await betterPlayerController!.setSpeed(speed);
-      }
     }
   }
 

@@ -28,7 +28,8 @@ class BetterPlayerCupertinoControls extends StatefulWidget {
   State<StatefulWidget> createState() => _BetterPlayerCupertinoControlsState();
 }
 
-class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<BetterPlayerCupertinoControls> {
+class _BetterPlayerCupertinoControlsState
+    extends BetterPlayerControlsState<BetterPlayerCupertinoControls> {
   final marginSize = 5.0;
   VideoPlayerValue? _latestValue;
   double? _latestVolume;
@@ -41,7 +42,8 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
   BetterPlayerController? _betterPlayerController;
   StreamSubscription<dynamic>? _controlsVisibilityStreamSubscription;
 
-  BetterPlayerControlsConfiguration get _controlsConfiguration => widget.controlsConfiguration;
+  BetterPlayerControlsConfiguration get _controlsConfiguration =>
+      widget.controlsConfiguration;
 
   @override
   VideoPlayerValue? get latestValue => _latestValue;
@@ -50,10 +52,12 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
   BetterPlayerController? get betterPlayerController => _betterPlayerController;
 
   @override
-  BetterPlayerControlsConfiguration get betterPlayerControlsConfiguration => _controlsConfiguration;
+  BetterPlayerControlsConfiguration get betterPlayerControlsConfiguration =>
+      _controlsConfiguration;
 
   @override
-  Widget build(BuildContext context) => buildLTRDirectionality(_buildMainWidget());
+  Widget build(BuildContext context) =>
+      buildLTRDirectionality(_buildMainWidget());
 
   ///Builds main widget of the controls.
   Widget _buildMainWidget() {
@@ -74,11 +78,17 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
     const buttonPadding = 10.0;
     final isFullScreen = _betterPlayerController?.isFullScreen ?? false;
 
-    _wasLoading = isLoading(latestValue: _latestValue, isPlaying: _betterPlayerController?.isPlaying() ?? false);
+    _wasLoading = isLoading(
+      latestValue: _latestValue,
+      isPlaying: _betterPlayerController?.isPlaying() ?? false,
+    );
     final controlsColumn = Column(
       children: <Widget>[
         _buildTopBar(backgroundColor, iconColor, barHeight, buttonPadding),
-        if (_wasLoading) Expanded(child: Center(child: _buildLoadingWidget())) else _buildHitArea(),
+        if (_wasLoading)
+          Expanded(child: Center(child: _buildLoadingWidget()))
+        else
+          _buildHitArea(),
         _buildNextVideoWidget(),
         _buildBottomBar(backgroundColor, iconColor, barHeight),
       ],
@@ -88,7 +98,9 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
         if (BetterPlayerMultipleGestureDetector.of(context) != null) {
           BetterPlayerMultipleGestureDetector.of(context)!.onTap?.call();
         }
-        controlsNotVisible ? cancelAndRestartTimer() : changePlayerControlsNotVisible(true);
+        controlsNotVisible
+            ? cancelAndRestartTimer()
+            : changePlayerControlsNotVisible(true);
       },
       onDoubleTap: () {
         if (BetterPlayerMultipleGestureDetector.of(context) != null) {
@@ -137,7 +149,11 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
     super.didChangeDependencies();
   }
 
-  Widget _buildBottomBar(Color backgroundColor, Color iconColor, double barHeight) {
+  Widget _buildBottomBar(
+    Color backgroundColor,
+    Color iconColor,
+    double barHeight,
+  ) {
     if (!betterPlayerController!.controlsEnabled) {
       return const SizedBox();
     }
@@ -180,9 +196,18 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
                         _buildSkipForward(iconColor, barHeight)
                       else
                         const SizedBox(),
-                      if (_controlsConfiguration.enableProgressText) _buildPosition() else const SizedBox(),
-                      if (_controlsConfiguration.enableProgressBar) _buildProgressBar() else const SizedBox(),
-                      if (_controlsConfiguration.enableProgressText) _buildRemaining() else const SizedBox(),
+                      if (_controlsConfiguration.enableProgressText)
+                        _buildPosition()
+                      else
+                        const SizedBox(),
+                      if (_controlsConfiguration.enableProgressBar)
+                        _buildProgressBar()
+                      else
+                        const SizedBox(),
+                      if (_controlsConfiguration.enableProgressText)
+                        _buildRemaining()
+                      else
+                        const SizedBox(),
                     ],
                   ),
           ),
@@ -194,7 +219,10 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
   Widget _buildLiveWidget() => Expanded(
     child: Text(
       _betterPlayerController!.translations.controlsLive,
-      style: TextStyle(color: _controlsConfiguration.liveTextColor, fontWeight: FontWeight.bold),
+      style: TextStyle(
+        color: _controlsConfiguration.liveTextColor,
+        fontWeight: FontWeight.bold,
+      ),
     ),
   );
 
@@ -267,7 +295,11 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
           child: Container(
             height: barHeight,
             padding: EdgeInsets.symmetric(horizontal: buttonPadding),
-            child: Icon(_controlsConfiguration.overflowMenuIcon, color: iconColor, size: iconSize),
+            child: Icon(
+              _controlsConfiguration.overflowMenuIcon,
+              color: iconColor,
+              size: iconSize,
+            ),
           ),
         ),
       ),
@@ -315,23 +347,30 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
     ),
   );
 
-  GestureDetector _buildPlayPause(VideoPlayerController controller, Color iconColor, double barHeight) =>
-      GestureDetector(
-        onTap: _onPlayPause,
-        child: Container(
-          height: barHeight,
-          color: Colors.transparent,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
-          child: Icon(
-            controller.value.isPlaying ? _controlsConfiguration.pauseIcon : _controlsConfiguration.playIcon,
-            color: iconColor,
-            size: barHeight * 0.6,
-          ),
-        ),
-      );
+  GestureDetector _buildPlayPause(
+    VideoPlayerController controller,
+    Color iconColor,
+    double barHeight,
+  ) => GestureDetector(
+    onTap: _onPlayPause,
+    child: Container(
+      height: barHeight,
+      color: Colors.transparent,
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      child: Icon(
+        controller.value.isPlaying
+            ? _controlsConfiguration.pauseIcon
+            : _controlsConfiguration.playIcon,
+        color: iconColor,
+        size: barHeight * 0.6,
+      ),
+    ),
+  );
 
   Widget _buildPosition() {
-    final position = _latestValue != null ? _latestValue!.position : Duration.zero;
+    final position = _latestValue != null
+        ? _latestValue!.position
+        : Duration.zero;
 
     return Padding(
       padding: const EdgeInsets.only(right: 12),
@@ -356,29 +395,44 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
     );
   }
 
-  GestureDetector _buildSkipBack(Color iconColor, double barHeight) => GestureDetector(
-    onTap: skipBack,
-    child: Container(
-      height: barHeight,
-      color: Colors.transparent,
-      margin: const EdgeInsets.only(left: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Icon(_controlsConfiguration.skipBackIcon, color: iconColor, size: barHeight * 0.4),
-    ),
-  );
+  GestureDetector _buildSkipBack(Color iconColor, double barHeight) =>
+      GestureDetector(
+        onTap: skipBack,
+        child: Container(
+          height: barHeight,
+          color: Colors.transparent,
+          margin: const EdgeInsets.only(left: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Icon(
+            _controlsConfiguration.skipBackIcon,
+            color: iconColor,
+            size: barHeight * 0.4,
+          ),
+        ),
+      );
 
-  GestureDetector _buildSkipForward(Color iconColor, double barHeight) => GestureDetector(
-    onTap: skipForward,
-    child: Container(
-      height: barHeight,
-      color: Colors.transparent,
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      margin: const EdgeInsets.only(right: 8),
-      child: Icon(_controlsConfiguration.skipForwardIcon, color: iconColor, size: barHeight * 0.4),
-    ),
-  );
+  GestureDetector _buildSkipForward(Color iconColor, double barHeight) =>
+      GestureDetector(
+        onTap: skipForward,
+        child: Container(
+          height: barHeight,
+          color: Colors.transparent,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          margin: const EdgeInsets.only(right: 8),
+          child: Icon(
+            _controlsConfiguration.skipForwardIcon,
+            color: iconColor,
+            size: barHeight * 0.4,
+          ),
+        ),
+      );
 
-  Widget _buildTopBar(Color backgroundColor, Color iconColor, double topBarHeight, double buttonPadding) {
+  Widget _buildTopBar(
+    Color backgroundColor,
+    Color iconColor,
+    double topBarHeight,
+    double buttonPadding,
+  ) {
     if (!betterPlayerController!.controlsEnabled) {
       return const SizedBox();
     }
@@ -386,28 +440,56 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
     final iconSize = topBarHeight * 0.4;
     return Container(
       height: barHeight,
-      margin: EdgeInsets.only(top: marginSize, right: marginSize, left: marginSize),
+      margin: EdgeInsets.only(
+        top: marginSize,
+        right: marginSize,
+        left: marginSize,
+      ),
       child: Row(
         children: <Widget>[
           if (_controlsConfiguration.enableFullscreen)
-            _buildExpandButton(backgroundColor, iconColor, barHeight, iconSize, buttonPadding)
+            _buildExpandButton(
+              backgroundColor,
+              iconColor,
+              barHeight,
+              iconSize,
+              buttonPadding,
+            )
           else
             const SizedBox(),
           const SizedBox(width: 4),
           if (_controlsConfiguration.enablePip)
-            _buildPipButton(backgroundColor, iconColor, barHeight, iconSize, buttonPadding)
+            _buildPipButton(
+              backgroundColor,
+              iconColor,
+              barHeight,
+              iconSize,
+              buttonPadding,
+            )
           else
             const SizedBox(),
           const Spacer(),
           if (_controlsConfiguration.enableMute)
-            _buildMuteButton(_controller, backgroundColor, iconColor, barHeight, iconSize, buttonPadding)
+            _buildMuteButton(
+              _controller,
+              backgroundColor,
+              iconColor,
+              barHeight,
+              iconSize,
+              buttonPadding,
+            )
           else
             const SizedBox(),
           const SizedBox(width: 4),
           if (_controlsConfiguration.enableOverflowMenu)
-            _buildMoreButton(_controller, backgroundColor, iconColor, barHeight, iconSize, buttonPadding)
-          else
-            const SizedBox(),
+            _buildMoreButton(
+              _controller,
+              backgroundColor,
+              iconColor,
+              barHeight,
+              iconSize,
+              buttonPadding,
+            ),
         ],
       ),
     );
@@ -458,7 +540,8 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
 
     _updateState();
 
-    if ((_controller!.value.isPlaying) || _betterPlayerController!.betterPlayerConfiguration.autoPlay) {
+    if ((_controller!.value.isPlaying) ||
+        _betterPlayerController!.betterPlayerConfiguration.autoPlay) {
       _startHideTimer();
     }
 
@@ -467,13 +550,15 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
         changePlayerControlsNotVisible(false);
       });
     }
-    _controlsVisibilityStreamSubscription = _betterPlayerController!.controlsVisibilityStream.listen((state) {
-      changePlayerControlsNotVisible(!state);
+    _controlsVisibilityStreamSubscription = _betterPlayerController!
+        .controlsVisibilityStream
+        .listen((state) {
+          changePlayerControlsNotVisible(!state);
 
-      if (!controlsNotVisible) {
-        cancelAndRestartTimer();
-      }
-    });
+          if (!controlsNotVisible) {
+            cancelAndRestartTimer();
+          }
+        });
   }
 
   void _onExpandCollapse() {
@@ -496,12 +581,6 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
         onDragEnd: _startHideTimer,
         onTapDown: () async {
           cancelAndRestartTimer();
-          if (Platform.isIOS) {
-            final speed = betterPlayerController!.videoPlayerController!.value.speed;
-            await betterPlayerController!.setSpeed(1);
-            await Future.delayed(Durations.short3, () async {});
-            await betterPlayerController!.setSpeed(speed);
-          }
         },
         colors: BetterPlayerProgressColors(
           playedColor: _controlsConfiguration.progressBarPlayedColor,
@@ -528,7 +607,8 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
       cancelAndRestartTimer();
 
       if (!_controller!.value.initialized) {
-        if (_betterPlayerController!.betterPlayerDataSource?.liveStream ?? false) {
+        if (_betterPlayerController!.betterPlayerDataSource?.liveStream ??
+            false) {
           _betterPlayerController!.play();
           _betterPlayerController!.cancelNextVideoTimer();
         }
@@ -556,7 +636,10 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
       if (!controlsNotVisible ||
           isVideoFinished(_controller!.value) ||
           _wasLoading ||
-          isLoading(latestValue: _controller!.value, isPlaying: _betterPlayerController?.isPlaying() ?? false)) {
+          isLoading(
+            latestValue: _controller!.value,
+            isPlaying: _betterPlayerController?.isPlaying() ?? false,
+          )) {
         setState(() {
           _latestValue = _controller!.value;
           if (isVideoFinished(_latestValue)) {
@@ -573,17 +656,28 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
   }
 
   Widget _buildErrorWidget() {
-    final errorBuilder = _betterPlayerController!.betterPlayerConfiguration.errorBuilder;
+    final errorBuilder =
+        _betterPlayerController!.betterPlayerConfiguration.errorBuilder;
     if (errorBuilder != null) {
-      return errorBuilder(context, _betterPlayerController!.videoPlayerController!.value.errorDescription);
+      return errorBuilder(
+        context,
+        _betterPlayerController!.videoPlayerController!.value.errorDescription,
+      );
     } else {
       final textStyle = TextStyle(color: _controlsConfiguration.textColor);
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(CupertinoIcons.exclamationmark_triangle, color: _controlsConfiguration.iconsColor, size: 42),
-            Text(_betterPlayerController!.translations.generalDefaultError, style: textStyle),
+            Icon(
+              CupertinoIcons.exclamationmark_triangle,
+              color: _controlsConfiguration.iconsColor,
+              size: 42,
+            ),
+            Text(
+              _betterPlayerController!.translations.generalDefaultError,
+              style: textStyle,
+            ),
             if (_controlsConfiguration.enableRetry)
               TextButton(
                 onPressed: () {
@@ -605,7 +699,11 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
       return _controlsConfiguration.loadingWidget;
     }
 
-    return CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(_controlsConfiguration.loadingColor));
+    return CircularProgressIndicator(
+      valueColor: AlwaysStoppedAnimation<Color>(
+        _controlsConfiguration.loadingColor,
+      ),
+    );
   }
 
   Widget _buildPipButton(
@@ -618,10 +716,13 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
     future: _betterPlayerController!.isPictureInPictureSupported(),
     builder: (context, snapshot) {
       final isPipSupported = snapshot.data ?? false;
-      if (isPipSupported && _betterPlayerController!.betterPlayerGlobalKey != null) {
+      if (isPipSupported &&
+          _betterPlayerController!.betterPlayerGlobalKey != null) {
         return GestureDetector(
           onTap: () {
-            betterPlayerController!.enablePictureInPicture(betterPlayerController!.betterPlayerGlobalKey!);
+            betterPlayerController!.enablePictureInPicture(
+              betterPlayerController!.betterPlayerGlobalKey!,
+            );
           },
           child: AnimatedOpacity(
             opacity: controlsNotVisible ? 0.0 : 1.0,
@@ -630,10 +731,19 @@ class _BetterPlayerCupertinoControlsState extends BetterPlayerControlsState<Bett
               borderRadius: BorderRadius.circular(10),
               child: Container(
                 height: barHeight,
-                padding: EdgeInsets.only(left: buttonPadding, right: buttonPadding),
-                decoration: BoxDecoration(color: backgroundColor.withValues(alpha: 0.5)),
+                padding: EdgeInsets.only(
+                  left: buttonPadding,
+                  right: buttonPadding,
+                ),
+                decoration: BoxDecoration(
+                  color: backgroundColor.withValues(alpha: 0.5),
+                ),
                 child: Center(
-                  child: Icon(_controlsConfiguration.pipMenuIcon, color: iconColor, size: iconSize),
+                  child: Icon(
+                    _controlsConfiguration.pipMenuIcon,
+                    color: iconColor,
+                    size: iconSize,
+                  ),
                 ),
               ),
             ),
