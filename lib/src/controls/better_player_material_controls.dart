@@ -125,10 +125,7 @@ class _BetterPlayerMaterialControlsState
         child: Stack(
           fit: StackFit.expand,
           children: [
-            if (_wasLoading)
-              Center(child: _buildLoadingWidget())
-            else
-              _buildHitArea(),
+            _buildHitArea(),
             Positioned(top: 0, left: 0, right: 0, child: _buildTopBar()),
             Positioned(bottom: 0, left: 0, right: 0, child: _buildBottomBar()),
             _buildNextVideoWidget(),
@@ -476,20 +473,41 @@ class _BetterPlayerMaterialControlsState
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               if (_controlsConfiguration.enablePrevious)
-                Expanded(child: _buildPreviousButton())
+                Expanded(
+                  child: Visibility(
+                    visible: !_wasLoading,
+                    maintainSize: true,
+                    maintainAnimation: true,
+                    maintainState: true,
+                    child: _buildPreviousButton(),
+                  ),
+                )
               else
                 const SizedBox(),
-              if (_controlsConfiguration.enableSkips)
+              if (_controlsConfiguration.enableSkips &&
+                  (latestValue?.duration?.inSeconds ?? 0) > 0)
                 Expanded(child: _buildSkipButton())
               else
                 const SizedBox(),
-              Expanded(child: _buildReplayButton(_controller!)),
-              if (_controlsConfiguration.enableSkips)
+              if (_wasLoading)
+                Expanded(child: _buildLoadingWidget())
+              else
+                Expanded(child: _buildReplayButton(_controller!)),
+              if (_controlsConfiguration.enableSkips &&
+                  (latestValue?.duration?.inSeconds ?? 0) > 0)
                 Expanded(child: _buildForwardButton())
               else
                 const SizedBox(),
               if (_controlsConfiguration.enableNext)
-                Expanded(child: _buildNextButton())
+                Expanded(
+                  child: Visibility(
+                    visible: !_wasLoading,
+                    maintainSize: true,
+                    maintainAnimation: true,
+                    maintainState: true,
+                    child: _buildNextButton(),
+                  ),
+                )
               else
                 const SizedBox(),
             ],
@@ -853,7 +871,7 @@ class _BetterPlayerMaterialControlsState
     widget.onControlsVisibilityChanged(!controlsNotVisible);
   }
 
-  Widget? _buildLoadingWidget() {
+  Widget _buildLoadingWidget() {
     if (_controlsConfiguration.loadingWidget != null) {
       return ColoredBox(
         color: _controlsConfiguration.controlBarColor,
